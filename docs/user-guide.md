@@ -48,7 +48,7 @@ The wizard offers four workflows:
 
 - **View Results** — Browse the output of previous reconciliation runs.
 
-For step-by-step instructions with screenshots, see **`docs/Training_Guide.md`** inside this folder.
+For step-by-step instructions with screenshots, see **`docs/training-guide.md`** inside this folder.
 
 ## Frequently Asked Questions
 

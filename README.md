@@ -4,7 +4,7 @@
 
 The BSR Agent helps finance staff reconcile balance sheets faster. You give it your GL export, bank statements, and sub-ledger files, and it matches transactions, identifies variances, and produces ready-to-review Excel workpapers.
 
-> **Finance team:** See [docs/Training_Guide.md](docs/Training_Guide.md) for a full walkthrough with screenshots and tips.
+> **Finance team:** See [docs/training-guide.md](docs/training-guide.md) for a full walkthrough with screenshots and tips.
 
 ---
 
@@ -68,11 +68,9 @@ The redacted file and audit log are saved to the `redacted/` folder. Use the red
 
 ## Getting Help
 
-- Training guide: [docs/Training_Guide.md](docs/Training_Guide.md)
+- Training guide: [docs/training-guide.md](docs/training-guide.md)
 - Contact: Brian Thuo (bthuo@poverty-action.org)
 - If the tool shows an error, it will offer to save a `bsr_error.log` file. Attach that file when contacting support.
-
----
 
 ---
 
