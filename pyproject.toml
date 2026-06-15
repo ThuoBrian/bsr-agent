@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bsr-agent"
+version = "1.1.0"
+description = "Balance Sheet Reconciliation Agent"
+readme = "README.md"
+authors = [{name = "Brian Thuo", email = "bthuo@poverty-action.org"}]
+license = {text = "Proprietary"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "pyyaml>=6.0",
+    "python-dateutil>=2.8",
+    "pydantic>=2.0",
+    "InquirerPy>=0.3.4",
+    "rich>=13.0.0",
+    "presidio-analyzer>=2.2.354,<3.0",
+    # Pin spacy to 3.8.x to stay compatible with the bundled model wheel below.
+    "spacy>=3.8.0,<3.9",
+    # spacy imports click directly but no longer gets it transitively
+    # (typer >=0.26 dropped its click dependency).
+    "click>=8.0,<9",
+    # NOTE: the en_core_web_lg NER model is intentionally NOT listed here. It is
+    # downloaded separately by `python -m bsr_agent.install_model` (invoked by
+    # run.bat / run.sh) so the ~400 MB fetch shows a progress bar instead of
+    # being buried silently inside `uv sync`.
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "hypothesis>=6.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+
+[project.scripts]
+bsr = "bsr_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bsr_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+include = "\\.pyi?$"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

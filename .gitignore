@@ -1,0 +1,111 @@
+# ============================================================================
+# BSR Agent .gitignore
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Sensitive data (PII / Confidential)
+# ----------------------------------------------------------------------------
+# This tool ingests raw General Ledger exports and produces redacted output.
+# Raw inputs and redaction outputs can contain confidential data and PII
+# (names, vendors, bank IDs). The *_generated_mapping.xlsx files are especially
+# sensitive: they are the de-anonymization key linking redacted tokens back to
+# the original PII. NONE of this belongs in git.
+inputs/*
+redacted/*
+configs/mappings/*
+
+# Reconciliation run output (workpapers, lead schedules, sign-off sheets).
+recon_output/
+
+# Excel files — every spreadsheet in this project is data (GL exports,
+# redactions, mappings, workpapers). Ignore them all so none can be committed
+# by accident, even synthetic examples.
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.xltx
+*.xltm
+
+# ----------------------------------------------------------------------------
+# Python
+# ----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg
+*.egg-info/
+.eggs/
+wheels/
+*.whl
+share/python-wheels/
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# uv
+# (uv.lock is committed on purpose for reproducible installs)
+.uv/
+
+# Test / coverage / type-checking caches
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.cache/
+.hypothesis/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+
+# spaCy NER models are downloaded at setup time (~400 MB), never committed.
+en_core_web_*/
+
+# ----------------------------------------------------------------------------
+# Editors / IDEs
+# ----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ----------------------------------------------------------------------------
+# OS junk
+# ----------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----------------------------------------------------------------------------
+# Logs / temp
+# ----------------------------------------------------------------------------
+*.log
+*.tmp
+*.bak
+~$*.xlsx

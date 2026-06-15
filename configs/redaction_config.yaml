@@ -1,0 +1,27 @@
+version: 1
+
+# Columns whose entire value is PII — each cell is replaced with a
+# deterministic pseudonymous ID (e.g. COL-001).
+# Example: uncomment the line below if GL Name contains individual names.
+structured_pii_columns: []
+#  - GL Name
+
+# Free-text columns to scan for embedded PII (phone, email, names, etc.).
+# Add any extra columns from your GL export here.
+scan_columns:
+  - Memo
+  - Description
+
+# Typed regex patterns for non-name PII found inside free-text columns.
+# Each key becomes the PII_Type label in the audit log.
+# Remove or comment out any patterns that produce too many false positives
+# for your data.
+pii_patterns:
+  # Kenyan mobile numbers: 07XXXXXXXX or +2547XXXXXXXX
+  phone_ke:   '\b(?:\+?254|0)[17]\d{8}\b'
+  # International numbers: +1 800 555 1234 style
+  phone_intl: '\+\d{1,3}[\s\-\.]\d{3,5}[\s\-\.]\d{4,6}'
+  # Email addresses
+  email:      '[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
+  # Kenya Revenue Authority PIN: A/P + 9 digits + letter (e.g. A012345678Z)
+  kra_pin:    '\b[AP]\d{9}[A-Z]\b'

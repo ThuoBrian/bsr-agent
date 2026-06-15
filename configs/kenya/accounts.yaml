@@ -1,0 +1,236 @@
+co_code: "KE"
+co_name: "Kenya Country Office"
+base_currency: "USD"
+
+accounts:
+  - code: "1000"
+    name: "Cash - USD"
+    account_type: "cash"
+    currency: "USD"
+    frequency: "daily"
+    risk_tier: "high"
+    gl_account_codes: ["1000", "1001"]
+    bank_account_ids: ["KE-MAIN-USD", "KE-OPS-USD"]
+    matching_rule_set: "cash"
+    materiality_threshold: 0.01
+    materiality_floor: 10.0
+    description: "Main USD operating cash accounts"
+
+  - code: "1010"
+    name: "Cash - KES"
+    account_type: "cash"
+    currency: "KES"
+    frequency: "daily"
+    risk_tier: "high"
+    gl_account_codes: ["1010", "1011", "1012"]
+    bank_account_ids: ["KE-MAIN-KES", "KE-OPS-KES", "KE-MPESA"]
+    matching_rule_set: "cash"
+    materiality_threshold: 0.01
+    materiality_floor: 1000.0
+    description: "Kenya Shilling cash accounts including M-PESA"
+
+  - code: "1200"
+    name: "Accounts Receivable - Grants"
+    account_type: "accounts_receivable"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "medium"
+    gl_account_codes: ["1200", "1201"]
+    subledger_codes:
+      ar: ["1200-AR", "1201-AR"]
+    matching_rule_set: "ar"
+    materiality_threshold: 0.05
+    materiality_floor: 500.0
+    description: "Grant receivables from donors"
+
+  - code: "1210"
+    name: "Accounts Receivable - Staff Advances"
+    account_type: "accounts_receivable"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "medium"
+    gl_account_codes: ["1210"]
+    subledger_codes:
+      ar: ["1210-AR"]
+    matching_rule_set: "ar"
+    materiality_threshold: 0.05
+    materiality_floor: 100.0
+    description: "Staff field advances outstanding"
+
+  - code: "1220"
+    name: "Accounts Receivable - Partner Advances"
+    account_type: "accounts_receivable"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "medium"
+    gl_account_codes: ["1220"]
+    subledger_codes:
+      ar: ["1220-AR"]
+    matching_rule_set: "ar"
+    materiality_threshold: 0.05
+    materiality_floor: 1000.0
+    description: "Partner organization advances"
+
+  - code: "2000"
+    name: "Accounts Payable - Vendors"
+    account_type: "accounts_payable"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "medium"
+    gl_account_codes: ["2000", "2001"]
+    subledger_codes:
+      ap: ["2000-AP", "2001-AP"]
+    matching_rule_set: "ap"
+    materiality_threshold: 0.05
+    materiality_floor: 500.0
+    description: "Trade payables to vendors"
+
+  - code: "2010"
+    name: "Accounts Payable - Staff Reimbursements"
+    account_type: "accounts_payable"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "medium"
+    gl_account_codes: ["2010"]
+    subledger_codes:
+      ap: ["2010-AP"]
+    matching_rule_set: "ap"
+    materiality_threshold: 0.05
+    materiality_floor: 100.0
+    description: "Staff expense reimbursements payable"
+
+  - code: "1500"
+    name: "Prepaid Expenses"
+    account_type: "prepaid_expenses"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "low"
+    gl_account_codes: ["1500", "1501"]
+    matching_rule_set: "prepaid"
+    materiality_threshold: 0.10
+    materiality_floor: 1000.0
+    description: "Prepaid rent, insurance, subscriptions"
+
+  - code: "2100"
+    name: "Accrued Expenses"
+    account_type: "accrued_expenses"
+    currency: "USD"
+    frequency: "monthly"
+    risk_tier: "low"
+    gl_account_codes: ["2100", "2101"]
+    matching_rule_set: "prepaid"
+    materiality_threshold: 0.10
+    materiality_floor: 1000.0
+    description: "Accrued but unpaid expenses"
+
+matching_rules:
+  - name: "cash"
+    account_types: ["cash", "bank"]
+    exact_match_fields: ["reference", "amount", "date"]
+    fuzzy_amount_tolerance: 0.0
+    fuzzy_date_tolerance_days: 1
+    description_similarity_threshold: 0.8
+    min_confidence_for_auto_match: 95.0
+    allow_many_to_many: false
+    require_same_currency: true
+
+  - name: "ar"
+    account_types: ["accounts_receivable"]
+    exact_match_fields: ["reference", "amount"]
+    fuzzy_amount_tolerance: 0.01
+    fuzzy_date_tolerance_days: 3
+    description_similarity_threshold: 0.7
+    min_confidence_for_auto_match: 85.0
+    allow_many_to_many: true
+    require_same_currency: true
+
+  - name: "ap"
+    account_types: ["accounts_payable"]
+    exact_match_fields: ["reference", "amount"]
+    fuzzy_amount_tolerance: 0.01
+    fuzzy_date_tolerance_days: 3
+    description_similarity_threshold: 0.7
+    min_confidence_for_auto_match: 85.0
+    allow_many_to_many: true
+    require_same_currency: true
+
+  - name: "prepaid"
+    account_types: ["prepaid_expenses", "accrued_expenses"]
+    exact_match_fields: ["reference", "amount"]
+    fuzzy_amount_tolerance: 0.01
+    fuzzy_date_tolerance_days: 7
+    description_similarity_threshold: 0.6
+    min_confidence_for_auto_match: 80.0
+    allow_many_to_many: false
+    require_same_currency: true
+
+  - name: "default"
+    account_types: ["other_current_asset", "other_current_liability", "fixed_assets", "inventory", "intercompany_receivable", "intercompany_payable", "deferred_revenue", "long_term_debt", "equity"]
+    exact_match_fields: ["reference", "amount", "date"]
+    fuzzy_amount_tolerance: 0.01
+    fuzzy_date_tolerance_days: 5
+    description_similarity_threshold: 0.6
+    min_confidence_for_auto_match: 80.0
+    allow_many_to_many: false
+    require_same_currency: true
+
+aging_policies:
+  - name: "default"
+    buckets: [0, 30, 60, 90, 180, 365]
+    staleness_threshold_days: 90
+    critical_threshold_days: 180
+
+  - name: "cash"
+    buckets: [0, 1, 3, 7, 30]
+    staleness_threshold_days: 3
+    critical_threshold_days: 7
+
+  - name: "staff_advances"
+    buckets: [0, 7, 14, 30, 60, 90]
+    staleness_threshold_days: 30
+    critical_threshold_days: 60
+
+coa_mappings:
+  - source_system: "netsuite_gl"
+    mappings:
+      "1000": "1000"
+      "1001": "1000"
+      "1010": "1010"
+      "1011": "1010"
+      "1012": "1010"
+      "1200": "1200"
+      "1201": "1200"
+      "1210": "1210"
+      "1220": "1220"
+      "2000": "2000"
+      "2001": "2000"
+      "2010": "2010"
+      "1500": "1500"
+      "1501": "1500"
+      "2100": "2100"
+      "2101": "2100"
+    default_account_type: "other_current_asset"
+
+  - source_system: "bank_statement"
+    mappings:
+      "KE-MAIN-USD": "1000"
+      "KE-OPS-USD": "1000"
+      "KE-MAIN-KES": "1010"
+      "KE-OPS-KES": "1010"
+      "KE-MPESA": "1010"
+    default_account_type: "cash"
+
+  - source_system: "ap_subledger"
+    mappings:
+      "2000-AP": "2000"
+      "2001-AP": "2000"
+      "2010-AP": "2010"
+    default_account_type: "accounts_payable"
+
+  - source_system: "ar_subledger"
+    mappings:
+      "1200-AR": "1200"
+      "1201-AR": "1200"
+      "1210-AR": "1210"
+      "1220-AR": "1220"
+    default_account_type: "accounts_receivable"
